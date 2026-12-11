@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1025" width="1240" height="1025" font-family="Segoe UI, system-ui, sans-serif" fill="#1f2328">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#59636e"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="1025" fill="#ffffff"/>
+
+  <text x="35" y="50" font-size="24" font-weight="700">Ticket tracker: how to proceed</text>
+  <text x="35" y="76" font-size="14" fill="#59636e">Build from the database up. Start a step only when the one before it passes its check. Steps 0, 5 and 6 are the hand-in.</text>
+
+  <!-- Step 1: Data -->
+  <rect x="35" y="105" width="270" height="480" rx="8" fill="#ffffff"/>
+  <rect x="35" y="105" width="270" height="56" rx="8" fill="#dafbe1"/>
+  <rect x="35" y="133" width="270" height="28" fill="#dafbe1"/>
+  <rect x="35" y="105" width="270" height="480" rx="8" fill="none" stroke="#d0d7de"/>
+  <circle cx="69" cy="133" r="14" fill="#1a7f37"/>
+  <text x="69" y="138" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="93" y="129" font-size="16" font-weight="700">Data</text>
+  <text x="93" y="147" font-size="12" fill="#59636e">MongoDB, tickets collection</text>
+
+  <g font-size="13">
+    <text x="53" y="192" font-family="Consolas, monospace" font-weight="700">title</text>
+    <text x="53" y="210" fill="#59636e">required, 3 to 80 characters</text>
+    <text x="53" y="240" font-family="Consolas, monospace" font-weight="700">description</text>
+    <text x="53" y="258" fill="#59636e">optional text</text>
+    <text x="53" y="288" font-family="Consolas, monospace" font-weight="700">status</text>
+    <text x="53" y="306" fill="#59636e">open, in_progress or done</text>
+    <text x="53" y="324" fill="#59636e">starts as open</text>
+    <text x="53" y="354" font-family="Consolas, monospace" font-weight="700">createdAt</text>
+    <text x="53" y="372" fill="#59636e">date, filled in automatically</text>
+    <line x1="53" y1="390" x2="287" y2="390" stroke="#d0d7de"/>
+    <text x="53" y="412" font-weight="700">Connection string</text>
+    <text x="53" y="430" fill="#59636e">MONGODB_URI in server/.env,</text>
+    <text x="53" y="448" fill="#59636e">which git ignores; .env.example</text>
+    <text x="53" y="466" fill="#59636e">in the repo shows the format</text>
+  </g>
+
+  <rect x="47" y="492" width="246" height="78" rx="6" fill="#f6f8fa"/>
+  <text x="59" y="512" font-size="11" font-weight="700" fill="#1a7f37" letter-spacing="0.6">CHECK BEFORE MOVING ON</text>
+  <text x="59" y="532" font-size="13">A test ticket saves, and a</text>
+  <text x="59" y="550" font-size="13">two-letter title is rejected</text>
+
+  <!-- Step 2: API -->
+  <rect x="335" y="105" width="270" height="480" rx="8" fill="#ffffff"/>
+  <rect x="335" y="105" width="270" height="56" rx="8" fill="#ddf4ff"/>
+  <rect x="335" y="133" width="270" height="28" fill="#ddf4ff"/>
+  <rect x="335" y="105" width="270" height="480" rx="8" fill="none" stroke="#d0d7de"/>
+  <circle cx="369" cy="133" r="14" fill="#0969da"/>
+  <text x="369" y="138" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="393" y="129" font-size="16" font-weight="700">API</text>
+  <text x="393" y="147" font-size="12" fill="#59636e">Express, three routes</text>
+
+  <g font-size="13">
+    <text x="353" y="192" font-family="Consolas, monospace" font-weight="700">POST /tickets</text>
+    <text x="353" y="210" fill="#59636e">creates a ticket</text>
+    <text x="353" y="228" fill="#59636e">400 with a message if the title</text>
+    <text x="353" y="246" fill="#59636e">is missing or too short</text>
+    <text x="353" y="290" font-family="Consolas, monospace" font-weight="700">GET /tickets?status=open</text>
+    <text x="353" y="308" fill="#59636e">lists tickets, filtered if asked</text>
+    <text x="353" y="326" fill="#59636e">400 for an unknown status</text>
+    <text x="353" y="370" font-family="Consolas, monospace" font-weight="700">PATCH /tickets/:id/status</text>
+    <text x="353" y="388" fill="#59636e">changes one ticket's status</text>
+    <text x="353" y="406" fill="#59636e">400 bad status, 404 unknown id</text>
+  </g>
+
+  <rect x="347" y="492" width="246" height="78" rx="6" fill="#f6f8fa"/>
+  <text x="359" y="512" font-size="11" font-weight="700" fill="#0969da" letter-spacing="0.6">CHECK BEFORE MOVING ON</text>
+  <text x="359" y="532" font-size="13">All three routes, every 400 and</text>
+  <text x="359" y="550" font-size="13">the 404 answer right from curl</text>
+
+  <!-- Step 3: Page -->
+  <rect x="635" y="105" width="270" height="480" rx="8" fill="#ffffff"/>
+  <rect x="635" y="105" width="270" height="56" rx="8" fill="#fbefff"/>
+  <rect x="635" y="133" width="270" height="28" fill="#fbefff"/>
+  <rect x="635" y="105" width="270" height="480" rx="8" fill="none" stroke="#d0d7de"/>
+  <circle cx="669" cy="133" r="14" fill="#8250df"/>
+  <text x="669" y="138" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="693" y="129" font-size="16" font-weight="700">Page</text>
+  <text x="693" y="147" font-size="12" fill="#59636e">React, one screen</text>
+
+  <g font-size="13">
+    <text x="653" y="192" font-weight="700">Form</text>
+    <text x="653" y="210" fill="#59636e">title, description, Add button</text>
+    <text x="653" y="228" fill="#59636e">shows the error if title is rejected</text>
+    <text x="653" y="258" font-weight="700">Filter</text>
+    <text x="653" y="276" fill="#59636e">All, Open, In progress, Done</text>
+    <text x="653" y="306" font-weight="700">List</text>
+    <text x="653" y="324" fill="#59636e">each ticket shows title and status</text>
+    <text x="653" y="342" fill="#59636e">button moves it to the next status</text>
+    <line x1="653" y1="362" x2="887" y2="362" stroke="#d0d7de"/>
+    <text x="653" y="384" font-weight="700">Failure state</text>
+    <text x="653" y="402" fill="#59636e">server down, network error or 500:</text>
+    <text x="653" y="420" fill="#59636e">show a message on the page and</text>
+    <text x="653" y="438" fill="#59636e">keep the list and what was typed</text>
+  </g>
+
+  <rect x="647" y="492" width="246" height="78" rx="6" fill="#f6f8fa"/>
+  <text x="659" y="512" font-size="11" font-weight="700" fill="#8250df" letter-spacing="0.6">CHECK BEFORE MOVING ON</text>
+  <text x="659" y="532" font-size="13">Each control calls the API, and</text>
+  <text x="659" y="550" font-size="13">stopping the API shows a message</text>
+
+  <!-- Step 4: Done check -->
+  <rect x="935" y="105" width="270" height="480" rx="8" fill="#ffffff"/>
+  <rect x="935" y="105" width="270" height="56" rx="8" fill="#fff8c5"/>
+  <rect x="935" y="133" width="270" height="28" fill="#fff8c5"/>
+  <rect x="935" y="105" width="270" height="480" rx="8" fill="none" stroke="#d0d7de"/>
+  <circle cx="969" cy="133" r="14" fill="#9a6700"/>
+  <text x="969" y="138" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="993" y="129" font-size="16" font-weight="700">Done check</text>
+  <text x="993" y="147" font-size="12" fill="#59636e">in the browser, in this order</text>
+
+  <g font-size="13">
+    <rect x="953" y="181" width="14" height="14" rx="3" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="977" y="193">Add a ticket and it appears</text>
+    <rect x="953" y="221" width="14" height="14" rx="3" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="977" y="233">Filter to Open</text>
+    <rect x="953" y="261" width="14" height="14" rx="3" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="977" y="273">Move one to Done</text>
+    <rect x="953" y="301" width="14" height="14" rx="3" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="977" y="313">Refresh and it is still there</text>
+    <rect x="953" y="341" width="14" height="14" rx="3" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="977" y="353">Empty title is refused with a</text>
+    <text x="977" y="371">message, not a crash</text>
+    <rect x="953" y="399" width="14" height="14" rx="3" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="977" y="411">With the API stopped, the page</text>
+    <text x="977" y="429">shows a failure message</text>
+  </g>
+
+  <rect x="947" y="492" width="246" height="78" rx="6" fill="#f6f8fa"/>
+  <text x="959" y="512" font-size="11" font-weight="700" fill="#9a6700" letter-spacing="0.6">IF ONE FAILS</text>
+  <text x="959" y="532" font-size="13">Go back to the step that owns it,</text>
+  <text x="959" y="550" font-size="13">fix it there, then check again</text>
+
+  <!-- Arrows between steps -->
+  <g stroke="#59636e" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="309" y1="133" x2="330" y2="133"/>
+    <line x1="609" y1="133" x2="630" y2="133"/>
+    <line x1="909" y1="133" x2="930" y2="133"/>
+  </g>
+
+  <!-- Hand-in -->
+  <rect x="20" y="603" width="1200" height="220" rx="10" fill="#f6f8fa"/>
+  <text x="35" y="633" font-size="15" font-weight="700">The hand-in: 25% of the marks</text>
+
+  <rect x="35" y="648" width="370" height="160" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <circle cx="69" cy="678" r="14" fill="#24292f"/>
+  <text x="69" y="683" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">0</text>
+  <text x="93" y="674" font-size="16" font-weight="700">Repo</text>
+  <text x="93" y="692" font-size="12" fill="#59636e">before step 1, then a commit after every check</text>
+  <g font-size="13">
+    <circle cx="57" cy="717" r="2.5" fill="#59636e"/>
+    <text x="69" y="722">git init before any code</text>
+    <circle cx="57" cy="739" r="2.5" fill="#59636e"/>
+    <text x="69" y="744">.gitignore covers node_modules and .env</text>
+    <circle cx="57" cy="761" r="2.5" fill="#59636e"/>
+    <text x="69" y="766">server/ holds the API, client/ holds the page</text>
+    <circle cx="57" cy="783" r="2.5" fill="#59636e"/>
+    <text x="69" y="788">.env.example is committed, .env is not</text>
+  </g>
+
+  <rect x="435" y="648" width="370" height="160" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <circle cx="469" cy="678" r="14" fill="#24292f"/>
+  <text x="469" y="683" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="493" y="674" font-size="16" font-weight="700">README</text>
+  <text x="493" y="692" font-size="12" fill="#59636e">start it in step 1, finish it after step 4</text>
+  <g font-size="13">
+    <circle cx="457" cy="717" r="2.5" fill="#59636e"/>
+    <text x="469" y="722">what the app does and what must be installed</text>
+    <circle cx="457" cy="739" r="2.5" fill="#59636e"/>
+    <text x="469" y="744">copy .env.example to .env and set MONGODB_URI</text>
+    <circle cx="457" cy="761" r="2.5" fill="#59636e"/>
+    <text x="469" y="766">the commands that start the API and the page</text>
+    <circle cx="457" cy="783" r="2.5" fill="#59636e"/>
+    <text x="469" y="788">the done check, so a marker can repeat it</text>
+  </g>
+
+  <rect x="835" y="648" width="370" height="160" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <circle cx="869" cy="678" r="14" fill="#24292f"/>
+  <text x="869" y="683" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="893" y="674" font-size="16" font-weight="700">Code0 write-up</text>
+  <text x="893" y="692" font-size="12" fill="#59636e">last, once step 4 passes</text>
+  <g font-size="13">
+    <circle cx="857" cy="717" r="2.5" fill="#59636e"/>
+    <text x="869" y="722">use the headings your brief asks for</text>
+    <circle cx="857" cy="739" r="2.5" fill="#59636e"/>
+    <text x="869" y="744">note decisions and problems at each check</text>
+    <circle cx="857" cy="761" r="2.5" fill="#59636e"/>
+    <text x="869" y="766">write it from those notes at the end</text>
+  </g>
+
+  <!-- Runtime strip -->
+  <text x="35" y="858" font-size="15" font-weight="700">Once it runs: how a click travels</text>
+
+  <rect x="35" y="874" width="260" height="64" rx="8" fill="#fbefff" stroke="#d0d7de"/>
+  <text x="165" y="901" font-size="15" font-weight="700" text-anchor="middle">React page</text>
+  <text x="165" y="921" font-size="12" fill="#59636e" text-anchor="middle">form, filter, list</text>
+
+  <rect x="490" y="874" width="260" height="64" rx="8" fill="#ddf4ff" stroke="#d0d7de"/>
+  <text x="620" y="901" font-size="15" font-weight="700" text-anchor="middle">Express API</text>
+  <text x="620" y="921" font-size="12" fill="#59636e" text-anchor="middle">validates, answers 400 and 404</text>
+
+  <rect x="945" y="874" width="260" height="64" rx="8" fill="#dafbe1" stroke="#d0d7de"/>
+  <text x="1075" y="901" font-size="15" font-weight="700" text-anchor="middle">MongoDB</text>
+  <text x="1075" y="921" font-size="12" fill="#59636e" text-anchor="middle">tickets collection</text>
+
+  <g stroke="#59636e" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <line x1="303" y1="906" x2="482" y2="906"/>
+    <line x1="758" y1="906" x2="937" y2="906"/>
+  </g>
+  <text x="392" y="896" font-size="12" fill="#59636e" text-anchor="middle">HTTP requests, JSON</text>
+  <text x="392" y="926" font-size="12" fill="#59636e" text-anchor="middle">no answer: failure message</text>
+  <text x="847" y="896" font-size="12" fill="#59636e" text-anchor="middle">queries and saves</text>
+  <text x="847" y="926" font-size="12" fill="#59636e" text-anchor="middle">MONGODB_URI from .env</text>
+
+  <!-- Status path -->
+  <text x="35" y="987" font-size="13" font-weight="700">Next-status button</text>
+  <g font-size="13" font-family="Consolas, monospace">
+    <rect x="175" y="968" width="70" height="28" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="210" y="987" text-anchor="middle">open</text>
+    <rect x="285" y="968" width="116" height="28" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="343" y="987" text-anchor="middle">in_progress</text>
+    <rect x="441" y="968" width="70" height="28" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="476" y="987" text-anchor="middle">done</text>
+  </g>
+  <g stroke="#59636e" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="251" y1="982" x2="279" y2="982"/>
+    <line x1="407" y1="982" x2="435" y2="982"/>
+  </g>
+  <text x="527" y="987" font-size="13" fill="#59636e">no button once a ticket is done</text>
+</svg>
