@@ -14,7 +14,7 @@ const ticketSchema = new mongoose.Schema(
     description: { type: String, trim: true },
     status: { type: String, enum: STATUSES, default: 'open' },
   },
-  { timestamps: { createdAt: true, updatedAt: false } }
+  { timestamps: { createdAt: true, updatedAt: false }, versionKey: false }
 );
 
 export const Ticket = mongoose.model('Ticket', ticketSchema);
