@@ -17,6 +17,16 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ message: 'Description must be text' });
   }
 
+  // Compare the title as it will be stored (trimmed), ignoring letter case.
+  // Strength 2 collation: "Login bug" and "LOGIN BUG" match, "Login bug" and "Login bugs" do not.
+  const trimmedTitle = title?.trim();
+  if (trimmedTitle) {
+    const duplicate = await Ticket.exists({ title: trimmedTitle }).collation({ locale: 'en', strength: 2 });
+    if (duplicate) {
+      return res.status(409).json({ message: `A ticket titled "${trimmedTitle}" already exists` });
+    }
+  }
+
   try {
     const ticket = await Ticket.create({ title, description });
     res.status(201).json(ticket);

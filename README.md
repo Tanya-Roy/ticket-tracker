@@ -71,7 +71,7 @@ Errors come back as JSON in the form `{ "message": "..." }`.
 
 | Route | What it does | Errors |
 | --- | --- | --- |
-| `POST /tickets` | Creates a ticket from `{ "title", "description" }`. Returns it with status 201. | 400 if the title is missing, shorter than 3 characters or longer than 80 |
+| `POST /tickets` | Creates a ticket from `{ "title", "description" }`. Returns it with status 201. | 400 if the title is missing, shorter than 3 characters or longer than 80; 409 if a ticket with the same title already exists (ignoring case and surrounding spaces) |
 | `GET /tickets` | Lists all tickets, newest first. Add `?status=open`, `in_progress` or `done` to filter. | 400 for any other status |
 | `PATCH /tickets/:id/status` | Sets the status from `{ "status" }`. Returns the updated ticket. | 400 for an unknown status, 404 if no ticket has that id |
 
